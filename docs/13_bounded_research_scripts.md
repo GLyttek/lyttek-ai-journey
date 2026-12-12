@@ -158,4 +158,6 @@ The useful repair was smaller than the original design. It gave up automated ful
 
 The next improvement should preserve that boundary. A synthesis step may be added on top of the saved source set, with its own failure state and evidence rules. The collector should remain boring.
 
-*Next: [Current State](../CURRENT_STATE.md) · [Back to Documentation Overview](../README.md)*
+> **December 2026 follow-up:** I later tested [what happens when a source changes](18_when_the_source_changes.md). A collection job can fetch a perfectly current document about the wrong depot. The test shows why I also need the record that connects it to the question.
+
+*Next: [14 — Pantheon Bounded Cognition](14_pantheon_bounded_cognition.md) · [Current State](../CURRENT_STATE.md) · [Overview](../README.md)*

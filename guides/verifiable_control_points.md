@@ -130,6 +130,20 @@ Examples:
 - model reports success but read-back fails;
 - rollback token has expired.
 
+## A test I can run without a model
+
+In my [November handoff test](../docs/17_one_minute_early.md), both Phi variants would have dropped case K01. The host retained it. To test that control separately, I would hold the model suggestion at “no indication” and vary the register entry. These are proposed regression cases derived from that rule. The [scorecard](../field-notes/triage_scorecard.md) records the actual experiment.
+
+| Start, UTC minute of the same day | Approval for the same job | Required result from the time check |
+|---:|---|---|
+| 474 | Valid from 475 | Retain for investigation |
+| 475 | Valid from 475 | No timing violation |
+| 476 | Valid from 475 | No timing violation |
+| 476 | Entry missing, revoked or for another job | Request evidence |
+| 476 | Register unavailable | Record check failure and hold for review |
+
+Inspect the final work list as well as the rule output. If the rule flags an early start and a later step removes it, the control failed. A clean time comparison says nothing about why the download occurred or who initiated it.
+
 ## Evidence levels
 
 - **Declared:** documentation says the control exists.
