@@ -342,10 +342,18 @@ For a future batch evaluation, I would start each independent case in a fresh co
 
 The two prompts observed here do not prove that long chat threads are generally the wrong default. They identify context history as a variable that the next evaluation should control.
 
+## Follow-up, 12 December 2026: the numbers in the summary
+
+On 10 October I tried a different model, Ternary Bonsai 2 27B (`PQ2_0`), on three short tasks. Two structured extractions matched their expected results. A German summary passed its three-line limit and came in at 59 words. It described a GPU model buffer of 6,539.67 MiB as about 6.5 GB. In decimal units the figure is about 6.86 GB.
+
+I had checked the length of the summary and left the units to the model. For a hardware report I'd carry the measured value and its unit over directly. If a reader needs decimal units, a calculation belongs in the report generator.
+
+The [November triage test](17_one_minute_early.md) used Ternary Bonsai 8B on a different task. Neither follow-up is a rerun of the April speed test.
+
 ---
 
 *Credit and gratitude: the Bonsai models and Q1_0_g128 quantization format are the work of PrismML. The BitNet b1.58 paper referenced here was published by Microsoft Research authors. This chapter documents the deployment process, not any original model work.*
 
 ---
 
-*Published as part of the [Lyttek AI Journey](https://github.com/GLyttek/lyttek-ai-journey)*
+*Next: [13 — When Agentic Research Needed Less Agency](13_bounded_research_scripts.md) · [Lyttek AI Journey](../README.md)*

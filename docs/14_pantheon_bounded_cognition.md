@@ -203,4 +203,6 @@ The frame-audit rejection is the clearest result so far: Pantheon preserved the 
 
 ---
 
-*Part of the [Lyttek AI Journey](../README.md)*
+> **December 2026 update:** The [October visual check](../CURRENT_STATE.md#what-i-use) concerns the separate read-only desktop room. It did not test the specialist contracts described here.
+
+*Next: [15 — Questions That Survived](15_questions_that_survived.md) · [Lyttek AI Journey](../README.md)*

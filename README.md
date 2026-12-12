@@ -1,102 +1,38 @@
 # Lyttek AI Journey
 
-**A documented personal AI journey — from a WhatsApp conversation with Pi in May 2023 to local models, automation workers, and a bounded human-approved agent system.**
+In one of my tests I moved the start of a file download from 08:16 to 08:14 UTC. I left the approval at 08:15. Both local models still said the download had started after approval, citing the two records that showed it hadn't.
 
-I began by talking to an AI and asking what kind of relationship between people and machines might be useful. The agent architecture came later.
+I work in IT security. Before I let a tool sort my work list, I want to see what it leaves out. In a second experiment, adding Bonsai to a fixed rule picked up three more reasons to investigate. The resulting list included all 18 cases, even the seven with nothing to report. [One minute early](docs/17_one_minute_early.md) has the synthetic records and a [scorecard you can check](field-notes/triage_scorecard.md).
 
-The first retained source is a private WhatsApp conversation with Pi from May 2023. By March 2024 I was publishing small Python experiments for local models and model APIs. In 2025 those experiments grew into file-based workers and queues. In 2026 the work became less about adding autonomy and more about evidence, permissions, failure recovery, and knowing when a deterministic script is the better tool.
+My earliest surviving record is [a conversation with Pi](docs/prologue_pi_2023.md) in May 2023 about the kind of help I wanted from AI. I liked the idea of a ferryman who could help me cross without choosing the destination. By March 2024 I was publishing small Python experiments. In late 2025, when I started building queues and workers, I had to decide which choices I was prepared to hand over.
 
-This repository preserves that development without pretending it was a straight line.
+**[Current state · 12 December 2026](CURRENT_STATE.md)** · [Chapter index](#documentation) · [Practical guides](#practical-agent-security-guides)
 
-## What this repository is
+## Where to start
 
-This is a documentation and case-study repository. It contains:
+- **Human judgment:** [The Ferryman Before the System](docs/prologue_pi_2023.md) → [Questions That Survived](docs/15_questions_that_survived.md) → [A second reader](docs/19_a_second_reader.md)
+- **Security analysis:** [The score I withdrew](docs/16_the_score_i_withdrew.md) → [One minute early](docs/17_one_minute_early.md) → [Verifiable Control Points](guides/verifiable_control_points.md)
+- **Local models and memory:** [Early LLM Patterns](docs/08_early_llm_patterns.md) → [Running Bonsai on AMD](docs/12_bonsai_1bit_local_deployment.md) → [When the source changes](docs/18_when_the_source_changes.md)
+- **Running an agent:** [First Automation](docs/02_first_automation.md) → [Aletheia](docs/09_aletheia_local_agent.md) → [The research jobs I gave back to scripts](docs/13_bounded_research_scripts.md)
 
-- dated reflections on the ideas and systems I was testing;
-- selected and sanitized code excerpts;
-- links to publicly verifiable experiments;
-- local observations with their limitations;
-- corrections where later evidence changed my assessment.
+## What you can check here
 
-The private production workspace, personal data, credentials, and raw source archives are not published here. The repository is not a supported agent framework, an audited security product, or a deployment guide.
+This is my engineering journal. It contains dated accounts, selected code excerpts and local experiments. I use Hermes Agent for day-to-day work. Aletheia is the co-pilot role I kept after retiring my own command center. I decide what gets published, which changes to authorize and what risks to accept. The [December snapshot](CURRENT_STATE.md) separates that working arrangement from the controls I still want to test.
 
-## Timeline and evidence
-
-| Period | What I was doing | Evidence available to a reader |
-|---|---|---|
-| **May 2023–Jan 2025** | Talking with Pi about trust, memory, bias, hallucinations, care, attachment, and AI as a ferryman rather than an authority | [Public reflection](docs/prologue_pi_2023.md), based on a private retained WhatsApp export |
-| **Feb–Apr 2024** | Comparing local-model output, calling Claude and Groq from Python, transcribing audio, and building rough RAG and document pipelines | Public commits in [`GLyttek/myscripts`](https://github.com/GLyttek/myscripts) plus private local artifacts |
-| **Aug 2024–Feb 2025** | Exploring MITRE extraction, retrieval, prompt chains, tool loops, model routing, and an early story engine | [Early experiments](docs/00_prequel_experiments.md), [pattern review](docs/08_early_llm_patterns.md), and [Novaterra](docs/10_novaterra_story_engine.md) |
-| **Oct–Dec 2025** | Turning scripts into file-based queues, workers, dashboards, and approval folders | [Genesis](docs/01_genesis.md) and [First Automation](docs/02_first_automation.md) |
-| **Jan–Feb 2026** | Adding security controls, multiple model roles, Aletheia, and a local command-center prototype | [Security Evolution](docs/03_security_evolution.md), [Multi-Agent Architecture](docs/04_multi_agent.md), [Lessons Revisited](docs/05_lessons_learned.md), [AI Agents Training](docs/06_ai_agents_training.md), [Aletheia](docs/09_aletheia_local_agent.md), and [Production Reality Check](docs/11_production_reality_check.md) |
-| **Apr–Jul 2026** | Testing local deployment, replacing brittle agentic jobs with bounded scripts, and moving Aletheia into Hermes Agent | [Bonsai deployment](docs/12_bonsai_1bit_local_deployment.md), [bounded research](docs/13_bounded_research_scripts.md), and [Current State](CURRENT_STATE.md) |
-| **Aug 2026** | Revisiting ACE, HAAS, and sparse priming through a bounded-cognition experiment; separately testing a read-only Hermes Desktop room; comparing the questions from the Pi archive with the controls that exist now | [Pantheon Bounded Cognition](docs/14_pantheon_bounded_cognition.md), [Questions That Survived](docs/15_questions_that_survived.md), and the status distinctions in [Current State](CURRENT_STATE.md) |
-
-The earliest public code evidence is the [`myscripts` repository](https://github.com/GLyttek/myscripts), created on 2 March 2024. Its 2024 history includes:
+The WhatsApp export stays private. The first public code I can point to is in [`GLyttek/myscripts`](https://github.com/GLyttek/myscripts). Its 2024 history includes:
 
 - a [local-model comparison script](https://github.com/GLyttek/myscripts/commit/080422481e981934c573f36fb41d3624aa7900d9);
 - a [Claude API document experiment](https://github.com/GLyttek/myscripts/commit/0b19f0669b38ef0de03352d0a76de269122d5f00);
 - a [Groq/Mixtral chatbot](https://github.com/GLyttek/myscripts/commit/ef2bffa9de363ee6660221c37c57d8fbef98e5ab);
 - a [local Whisper and API summarization pipeline](https://github.com/GLyttek/myscripts/commit/50e128f7453da379feda240ead4cb633688394fd).
 
-These are learning artifacts. They contain rough edges and should not be read as current implementation advice. The `llm-experiments/` collection expanded in 2026 and still needs project-specific security and reproducibility review. Its current location is not evidence that the same published files existed in 2024.
-
-## Choose a reading path
-
-- **Then and now:** [The Ferryman Before the System](docs/prologue_pi_2023.md) → [Questions That Survived](docs/15_questions_that_survived.md) → [Current State](CURRENT_STATE.md)
-- **Origin and intent:** [The Ferryman Before the System](docs/prologue_pi_2023.md) → [Early Experiments](docs/00_prequel_experiments.md) → [Genesis](docs/01_genesis.md)
-- **Automation and failure:** [First Automation](docs/02_first_automation.md) → [Lessons Revisited](docs/05_lessons_learned.md) → [Production Reality Check](docs/11_production_reality_check.md)
-- **Aletheia and human control:** [Aletheia](docs/09_aletheia_local_agent.md) → [Current State](CURRENT_STATE.md)
-- **Architecture lineage:** [ACE Framework Exploration](docs/07_ace_framework_exploration.md) → [Pantheon Bounded Cognition](docs/14_pantheon_bounded_cognition.md)
-- **Local models and reliability:** [Early LLM Patterns](docs/08_early_llm_patterns.md) → [Bonsai 1-bit Deployment](docs/12_bonsai_1bit_local_deployment.md) → [When Agentic Research Needed Less Agency](docs/13_bounded_research_scripts.md)
-
-## Practical agent-security guides
-
-These guides turn the repository's later lessons into reviewable control patterns. They are design and review material, not an audited framework or a substitute for testing the real environment.
-
-- [Secure Agent Control Plane](guides/secure_agent_control_plane.md) — separate model proposals from authorization, execution, egress and verification.
-- [MCP Least Privilege and Tool Scoping](guides/mcp_least_privilege.md) — inventory servers, minimize tool exposure, protect credentials and control cross-server data flow.
-- [Defensive Rules for Coding Agents](guides/defensive_coding_agent_rules.md) — repository instructions plus the deterministic controls that must enforce them.
-- [API Security by Design](guides/api_security_by_design.md) — make actors, resources, relationships, states and negative authorization cases explicit before generation.
-- [Verifiable Control Points](guides/verifiable_control_points.md) — define where a control runs, what it blocks and which evidence proves its operation.
-
-### Field note in German
-
-- [Risk Tiering in der Praxis: Was funktioniert hat und was nicht](field-notes/risk_tiering_in_practice_de.md) — local successes, classification failures, approval fatigue and the boundary between recommendation and enforcement.
-
-## Current state
-
-**Snapshot:** 16 August 2026<br>
-**Repository review:** August 2026
-
-[Current State](CURRENT_STATE.md) describes what I actually use now. Hermes Agent is the active harness for conversations, skills, tools, memory, scheduled work, and execution receipts. Aletheia continues as a persona and co-pilot role inside Hermes rather than as the standalone command-center application described in Chapter 09.
-
-The project remains a proof of concept. The recurring value today is research support, structured collaboration, learning, and bounded execution after review. It is not an autonomous production platform.
+I keep those scripts as learning artifacts. The `llm-experiments/` collection grew in 2026. Their presence now doesn't date them to 2024. The chapters are a reading order, not a release history.
 
 ## Evidence convention
 
-Public claims in this repository should fit one of four categories:
+I distinguish what I **observed** in a run from an **external** claim, my **interpretation** and a **recommendation**. A public commit can show you the code. A case table lets you check my arithmetic. Neither gives you my private run environment. When I rely on a retained local record or on recollection, I say so. I used AI assistance to prepare this documentation and to run or review parts of the experiments.
 
-- **Observed:** output, failure, or measurement from a documented local run.
-- **External:** a claim attributed to a linked primary or vendor source.
-- **Interpretation:** my conclusion from observed or external material.
-- **Recommendation:** a proposed practice, not a measured result.
-
-There is also a necessary visibility distinction:
-
-- **Public evidence** can be opened by an unauthenticated reader.
-- **Private archival evidence** is retained locally but withheld for privacy or security.
-- **Historical recollection** is identified as recollection when no stronger artifact remains.
-
-Older chapters did not always make these boundaries explicit. The July 2026 editorial pass narrowed unsupported claims and added dated correction notes without hiding the original sequence of work.
-
-## Principles that survived the experiments
-
-1. **Human responsibility stays explicit.** Models can propose, analyze, or execute bounded tasks. Values, publication, money, rights, risk acceptance, and decisions affecting other people remain human decisions.
-2. **A model response is not evidence of success.** The output still needs source checks, validation, or an end-to-end test appropriate to the task.
-3. **Security belongs in the architecture.** Prompt wording alone cannot provide isolation, least privilege, safe tool use, auditability, or approval boundaries.
-4. **Use the least complex mechanism that works.** A deterministic script is often more reliable than an agent for collection, thresholds, file checks, and repeatable transformations.
-5. **Preserve corrections.** Failed assumptions are part of the engineering record, not material to be edited out after the fact.
+The July and August reviews corrected earlier claims. The December chapters add results and link back to the questions that led to them. Historical chapters keep their dates. The [previous snapshot](https://github.com/GLyttek/lyttek-ai-journey/blob/e1dbed75afc87ae8f454bde11b9ea4cbc7f1b7d0/CURRENT_STATE.md) preserves what I could say in August.
 
 ## Documentation
 
@@ -112,38 +48,34 @@ Older chapters did not always make these boundaries explicit. The July 2026 edit
 | [06 — AI Agents Training](docs/06_ai_agents_training.md) | Feb 2026 / Jul 2026 | Reliability through evidence, bounded authority, and evaluation | Corrected training notes; original video remains historical |
 | [07 — ACE Framework Exploration](docs/07_ace_framework_exploration.md) | Feb 2025 / Jul 2026 | What the retained six-layer prototype implemented and simulated | Historical code review |
 | [08 — Early LLM Patterns Revisited](docs/08_early_llm_patterns.md) | Aug 2024–Feb 2025 | Prompt chains, RAG, tool loops, and routing under review | Historical pattern review |
-| [09 — Aletheia](docs/09_aletheia_local_agent.md) | Feb 2026 / Jul 2026 | Standalone prototype, audit findings, and transition into Hermes | Historical architecture review |
+| [09 — Aletheia](docs/09_aletheia_local_agent.md) | Feb 2026 / Aug 2026 | Standalone prototype, audit findings, and transition into Hermes | Historical architecture review |
 | [10 — Novaterra Story Engine](docs/10_novaterra_story_engine.md) | Aug 2024 / Feb 2026 / Jul 2026 | A 12-chapter drafting engine, model comparison, and rule-based checks | Historical artifact review |
 | [11 — Production Reality Check](docs/11_production_reality_check.md) | Feb 2026 | Infrastructure hardening and PDCA verification | Verified case-study snapshot |
-| [12 — Bonsai 1-bit Local Deployment](docs/12_bonsai_1bit_local_deployment.md) | Apr 2026 | AMD ROCm deployment and local benchmark | Single-machine case study |
+| [12 — Bonsai 1-bit Local Deployment](docs/12_bonsai_1bit_local_deployment.md) | Apr 2026 / Oct follow-up | AMD ROCm deployment and a later check on units in a summary | Separate local tests |
 | [13 — When Agentic Research Needed Less Agency](docs/13_bounded_research_scripts.md) | Jul 2026 | Replacing brittle model-driven research crons with bounded scripts | Verified local case-study snapshot |
 | [14 — Pantheon Bounded Cognition](docs/14_pantheon_bounded_cognition.md) | Aug 2026 | How the bounded-cognition experiment differs from ACE and what a rejected extension showed | Bounded experiment note; separate from Pantheon Agent Room |
-| [15 — Questions That Survived](docs/15_questions_that_survived.md) | May 2023–Aug 2026 | What the early Pi questions became after APIs, local models, Claude Code, agent experiments, and Hermes | Current reflection with private-archive boundary and public technical links |
+| [15 — Questions That Survived](docs/15_questions_that_survived.md) | May 2023–Aug 2026 | What the early Pi questions became after APIs, local models, Claude Code, agent experiments, and Hermes | August reflection; private archive and public links |
+| [16 — The score I withdrew](docs/16_the_score_i_withdrew.md) | Sep–Oct 2026 | A bad reference answer, reused cases and the gap between a correct conclusion and a usable draft | Local pilot and correction |
+| [17 — One minute early](docs/17_one_minute_early.md) | Nov 2026 | Two models cite the right records and get the time order wrong | Synthetic cases and [scorecard](field-notes/triage_scorecard.md) |
+| [18 — When the source changes](docs/18_when_the_source_changes.md) | Nov 2026 | Following a corrected assignment through an index and trained weights | Synthetic CPU experiment, no LLM |
+| [19 — A second reader](docs/19_a_second_reader.md) | Dec 2026 | A research skill, twelve paired decisions and a second model reading in both orders | Local A/B test with verdict table |
 
-## Responsibility flow
+## Practical agent-security guides
 
-```text
-Question, local material, or public source
-                    |
-                    v
-       Bounded tool, script, or model
-                    |
-        +-----------+-----------+
-        |                       |
-        v                       v
- Operational evidence      Human-readable context
- and execution receipt     and working notes
-        |                       |
-        +-----------+-----------+
-                    |
-                    v
-               Human review
-                    |
-                    v
-       Optional bounded action or publication
-```
+I use these as design and review notes. A control listed here still needs to be tested where it will run.
 
-The diagram describes responsibility, not a deployable architecture. Historical chapters contain more specific diagrams for the systems that existed at those dates.
+- [Secure Agent Control Plane](guides/secure_agent_control_plane.md) — separate model proposals from authorization, execution, egress and verification.
+- [MCP Least Privilege and Tool Scoping](guides/mcp_least_privilege.md) — inventory servers, minimize tool exposure, protect credentials and control cross-server data flow.
+- [Defensive Rules for Coding Agents](guides/defensive_coding_agent_rules.md) — repository instructions plus the deterministic controls that must enforce them.
+- [API Security by Design](guides/api_security_by_design.md) — make actors, resources, relationships, states and negative authorization cases explicit before generation.
+- [Verifiable Control Points](guides/verifiable_control_points.md) — define where a control runs, what it blocks and which evidence proves its operation.
+
+### Field notes in German
+
+- [Risk Tiering in der Praxis: Was funktioniert hat und was nicht](field-notes/risk_tiering_in_practice_de.md) — local successes, classification failures, approval fatigue and the boundary between recommendation and enforcement.
+- [Nordlicht: Die richtige Quelle stand am falschen Punkt](field-notes/nordlicht_quellen_de.md) — how removing duplicate source lines changed which reference appeared under a study note.
+- [Der Käsekuchen](field-notes/der_kaesekuchen_de.md) — what I would have lost if I’d asked Pi for a summary of our conversation about ISO 27001.
+- [Shards. Aber wo ist dann das Modell?](field-notes/shards_de.md) — what I bring to a new chat when the model gets none of our previous conversation.
 
 ## Security notice
 
@@ -180,7 +112,3 @@ The default check validates local Markdown links and confirms that every numbere
 ## License
 
 MIT License — see [LICENSE](LICENSE).
-
-## About Lyttek
-
-Lyttek documents practical work at the intersection of IT security, local AI, automation, and human decision-making. I am interested in what survives contact with real workflows: what helps, what fails, and which decisions must remain visibly human.

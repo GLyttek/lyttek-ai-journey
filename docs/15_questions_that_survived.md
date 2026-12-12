@@ -1,6 +1,6 @@
 # 15 — Questions That Survived: From Pi to Bounded Agents
 
-> **Status:** Current reflection, August 2026. The questions from 2023 come from the private Pi archive described in the [prologue](prologue_pi_2023.md). The present-state section is dated self-report, cross-linked to public documentation and artifacts where available. No new private chat excerpts are published here.
+> **Status:** Reflection written in August 2026. The questions from 2023 come from the private Pi archive described in the [prologue](prologue_pi_2023.md). The present-state section is dated self-report, cross-linked to public documentation and artifacts where available. No new private chat excerpts are published here.
 
 *May 2023–August 2026*
 
@@ -75,6 +75,8 @@ My working rule is concrete: a model may prepare, challenge, or carry out a boun
 
 The historical side of this reflection uses the same private WhatsApp export and privacy boundary documented in [The Ferryman Before the System](prologue_pi_2023.md): 332 messages exchanged between 8 May 2023 and 7 January 2025. The raw export, media, private names, relationships, health details, and workplace material remain outside this repository.
 
-No new quotation from Pi is introduced here. Product statements and direct quotations from my messages remain in the prologue with their source note. The technical chronology uses public repository commits and the dated chapters linked above. Present-state statements are my dated self-report and should be read alongside [Current State](../CURRENT_STATE.md), which records active components, operating rules, and known gaps.
+No new quotation from Pi is introduced here. Product statements and direct quotations from my messages remain in the prologue with their source note. The technical chronology uses public repository commits and the dated chapters linked above. Statements about my setup refer to the [August snapshot](https://github.com/GLyttek/lyttek-ai-journey/blob/e1dbed75afc87ae8f454bde11b9ea4cbc7f1b7d0/CURRENT_STATE.md). The [current state](../CURRENT_STATE.md) is updated separately.
 
-*Back: [14 — Pantheon Bounded Cognition](14_pantheon_bounded_cognition.md)*
+> **12 December 2026:** I can now put cases next to two of those questions. For memory I [changed the source after the system had learned the answer](18_when_the_source_changes.md). For trust I [asked a second reader to choose between two wrong answers](19_a_second_reader.md).
+
+*Back: [14 — Pantheon Bounded Cognition](14_pantheon_bounded_cognition.md) · Next: [16 — The score I withdrew](16_the_score_i_withdrew.md)*
