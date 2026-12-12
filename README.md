@@ -75,6 +75,7 @@ I use these as design and review notes. A control listed here still needs to be 
 - [Risk Tiering in der Praxis: Was funktioniert hat und was nicht](field-notes/risk_tiering_in_practice_de.md) — local successes, classification failures, approval fatigue and the boundary between recommendation and enforcement.
 - [Nordlicht: Die richtige Quelle stand am falschen Punkt](field-notes/nordlicht_quellen_de.md) — how removing duplicate source lines changed which reference appeared under a study note.
 - [Der Käsekuchen](field-notes/der_kaesekuchen_de.md) — what I would have lost if I’d asked Pi for a summary of our conversation about ISO 27001.
+- [Shards. Aber wo ist dann das Modell?](field-notes/shards_de.md) — what I bring to a new chat when the model gets none of our previous conversation.
 
 ## Security notice
 
