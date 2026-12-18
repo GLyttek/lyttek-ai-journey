@@ -1,8 +1,8 @@
 # API Security by Design for AI-Assisted Development
 
-An AI coding assistant can accelerate implementation and review. It cannot infer the organization's authorization model from endpoint names, schemas and happy-path tests alone.
+A coding assistant can see `GET /reports/{id}` and copy the handler next door. How would it know whether I’m allowed to read my colleague’s report?
 
-The useful shift is to make security intent inspectable before code generation.
+Before asking for code I’d spell out who owns the report, who may share it and which fields a recipient can read.
 
 ## Start with an access model
 
@@ -18,8 +18,6 @@ For each resource, record:
 | Field boundary | public fields, internal notes, regulated attributes |
 | Tenant boundary | same tenant only, explicit cross-tenant exception |
 | Evidence | authorization decision and audit event |
-
-A route such as `GET /reports/{id}` describes transport. It does not answer who may read which report.
 
 ## Authorization matrix
 
@@ -61,7 +59,7 @@ error-disclosure policy
 negative test inventory
 ```
 
-Without this packet, the agent will often imitate neighboring code. That may be useful for consistency and still reproduce a flawed authorization assumption.
+Without that information, the agent may copy the same assumption from nearby code. Two consistent handlers can share the same authorization bug.
 
 ## Security controls by lifecycle
 
@@ -122,7 +120,7 @@ Treat generated compliance mappings as review leads. Verify them against the act
 
 ## Evidence boundary
 
-This checklist supports design and review. It is not an API penetration test, legal opinion or certification. Implementation needs testing against the actual identity, data store, gateway and deployment environment.
+Test the implementation with the actual identity provider, data store and gateway. A completed checklist is neither a penetration test nor a certification.
 
 ## References
 

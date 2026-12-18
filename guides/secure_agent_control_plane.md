@@ -2,15 +2,11 @@
 
 *A practical architecture note for systems in which a model can propose actions but must not authorize itself.*
 
-## The boundary that matters
+## What the broker decides
 
-A language model is useful for interpretation, planning and generation. Those same qualities make it a poor policy-enforcement point. Its output is probabilistic, its context may contain untrusted material, and its plan can change after a failed tool call.
+When a model proposes sending a report, the policy broker needs the acting identity, the report, its destination and the effect the user approved. If the first attempt fails and the model suggests another destination, the broker has a new decision to make.
 
-The sustainable design is therefore not “make the model obey harder.” It is:
-
-> Let the model propose. Let a deterministic control plane decide what data, tool, destination and effect are allowed.
-
-This is defense in depth, not a promise that prompt injection can be solved completely.
+I’d keep that check outside the model. A tool response can contain untrusted instructions, and the next proposal may differ from the one I reviewed.
 
 ## Five zones
 
@@ -123,7 +119,7 @@ A workflow can move through several modes. The approval for research does not si
 
 ## Evidence boundary
 
-This note is an architecture recommendation. It does not demonstrate that a specific agent framework implements these controls or that isolation is complete. Inspect the real host, credentials, network, tool schemas and deployment path.
+To check this design in a particular deployment, inspect the host, credentials, network and tool schemas. Test whether a tool can reach its destination without going through the broker.
 
 ## References
 

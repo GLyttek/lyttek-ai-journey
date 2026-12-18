@@ -121,7 +121,7 @@ Use a fresh review context for material changes. A model reviewing its own full 
 
 ## Evidence boundary
 
-These instructions reduce omission and make review easier. They do not demonstrate that generated code is secure, and they must be tailored to the repository's language, framework and threat model.
+I use these rules to help reviewers spot omissions. Adapt them to the language, framework and threat model, then test the resulting code in that environment.
 
 ## References
 

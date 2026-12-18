@@ -178,7 +178,7 @@ bonsai-llama    | llm_load_tensors:   ROCm0 KV buffer size =  1152.00 MiB
 bonsai-llama    | server listening at http://0.0.0.0:8080
 ```
 
-37 out of 37 layers on GPU. 1016 MiB for the model, 1152 MiB for the KV cache. Total GPU usage for a full 8B parameter model: under 2.2 GiB out of 12 GiB available.
+The server placed all 37 layers on the GPU. The two reported buffers, 1,016 MiB for the model and 1,152 MiB for the KV cache, add up to about 2.12 GiB. Those figures alone don’t tell me the total GPU memory in use.
 
 The first observed run reported:
 
@@ -187,7 +187,7 @@ prompt eval: 147 tokens/sec
 generation:  108 tokens/sec
 ```
 
-The server reported 108 tokens per second generation on this RX 6750 XT setup.
+On this RX 6750 XT the server reported a generation rate of 108 tokens per second.
 
 My reaction, after all that, was: *"It is alive!!"*
 
@@ -223,11 +223,11 @@ This is a reason to control context history in a repeatable evaluation, not a wo
 
 **Verdict from this test**: Bonsai-8B was deployable on the documented consumer hardware and produced useful output in selected language and document prompts. The test does not establish that it was the first production 1-bit model, that its quality generalizes, or that the observed reasoning failure is inherent to the format. It is a local deployment result with unusually low reported parameter memory and a quality question that still needs controlled evaluation.
 
-## The Docker Setup Used for This Test
+## Docker configuration adapted from the April test
 
-> **Reproducibility boundary:** The historical setup below used mutable container tags, an unpinned Git branch, and a model download without a recorded checksum. It documents the successful path but is not bit-for-bit reproducible. A production reuse should pin the ROCm image digest, PrismML fork commit, model revision, and SHA-256 checksum.
+> **Reproducibility:** In April I ran AnythingLLM as root to get past the volume ownership problem. In the Compose example below I’ve left that workaround in a comment. Check volume ownership against the image’s runtime UID before starting the service. I used mutable image tags, an unpinned Git branch and a model download without a recorded checksum. To reproduce a future run I’d pin the ROCm image digest, PrismML fork commit, model revision and SHA-256 checksum.
 
-The complete setup lives in three files:
+The example uses three files:
 
 **`Dockerfile`** — builds PrismML's llama.cpp fork with ROCm:
 ```dockerfile
@@ -316,35 +316,19 @@ The BitNet b1.58 paper documented a ternary low-bit training approach. PrismML l
 
 I did not find one source that covered the `HSA_OVERRIDE_GFX_VERSION=10.3.0` workaround, the dual `gfx1031;gfx1030` build target, and the `hipblas-dev` dependency together. I assembled the path from the observed errors and separate ROCm, build, and community references. The result should therefore be treated as a dated compatibility receipt, not a general AMD deployment recipe.
 
-That debugging is the actual work. The Dockerfile is only 42 lines. The knowledge that makes those 42 lines correct took considerably longer to acquire.
-
-## Reflections
-
-### Distinguishing BitNet, Bonsai, and 4-bit quantization
+## Comparing the formats
 
 BitNet b1.58 uses ternary weights `{-1, 0, 1}`. The Bonsai model card instead describes binary sign choices with one FP16 scale shared by each group of 128 weights, yielding 1.125 effective bits per weight. Common 4-bit formats encode a larger set of quantized values plus scaling metadata. These are different numerical representations and kernel requirements.
 
 None of them changes the model into a decision tree. Bonsai remains a neural Transformer model. This deployment also cannot attribute a capability difference to bit width because it did not compare matched models, training runs, or quantizations.
 
-### On the GPU as Infrastructure
+Once I had the images and weights, I could run inference locally through an OpenAI-compatible HTTP API with a RAG frontend. I still needed loopback binding and local authentication.
 
-In this run, the server reported 108 tokens per second from a 12 GB consumer GPU with about 1 GB of parameter memory, served through an OpenAI-compatible HTTP API with a local RAG frontend. After images and model files were downloaded, inference could run without a cloud-model API. Loopback binding and local authentication still matter even in that configuration.
-
-This setup made the experiment possible on the documented consumer hardware. The short Compose file hides the time spent resolving driver, kernel, model-format, and container-integration details.
-
-This experiment did not compare the local setup with leading cloud models. It showed that a model with about 1 GB of parameter memory produced useful language and document output at the reported throughput on this system. That result justifies further controlled evaluation, not a universal benchmark claim.
-
-### Testing context history
-
-The fresh-thread observation is not yet a general finding. It is a useful hypothesis for workflow design and evaluation.
-
-For a future batch evaluation, I would start each independent case in a fresh context and compare that condition with accumulated conversation history. Conversational tasks need a separate condition because continuity may be part of the requirement.
-
-The two prompts observed here do not prove that long chat threads are generally the wrong default. They identify context history as a variable that the next evaluation should control.
+For the next comparison I’d run the same independent cases twice: once with a fresh context for each case and once with the conversation history left in place. For a task that actually depends on a previous turn, clearing that history would change the task itself.
 
 ## Follow-up, 12 December 2026: the numbers in the summary
 
-On 10 October I tried a different model, Ternary Bonsai 2 27B (`PQ2_0`), on three short tasks. Two structured extractions matched their expected results. A German summary passed its three-line limit and came in at 59 words. It described a GPU model buffer of 6,539.67 MiB as about 6.5 GB. In decimal units the figure is about 6.86 GB.
+On 10 October I tried a different model, Ternary Bonsai 2 27B (`PQ2_0`), on three short tasks. Two structured extractions matched their expected results. A German summary stayed within the three-line limit and came in at 59 words. It described a GPU model buffer of 6,539.67 MiB as about 6.5 GB. In decimal units the figure is about 6.86 GB.
 
 I had checked the length of the summary and left the units to the model. For a hardware report I'd carry the measured value and its unit over directly. If a reader needs decimal units, a calculation belongs in the report generator.
 

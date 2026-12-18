@@ -50,7 +50,7 @@ The working example is “delete old files.” Participants identify directory, 
 
 **Demonstration:** Convert a sentence into a typed intent artifact and dry-run output.
 
-**Exercise:** Write an artifact for one participant workflow and have another participant attack its ambiguity.
+**Exercise:** Write down the intended action for one workflow. Ask a partner to find two plausible interpretations and describe the different outcomes.
 
 **Output:** A revised intent artifact with explicit unresolved questions.
 
@@ -99,7 +99,7 @@ Participants define:
 | Medium | Isolated environment, tests, diff, human review before effect | Code and configuration changes, external drafts |
 | Low and reversible | Bounded automation, logging, sampled review | Read-only collection from approved public sources |
 
-The label belongs to the complete workflow. A summarizer handling private health data is not low risk merely because it only produces text.
+Track sensitive data across the entire workflow. A summary of private health records still carries that risk. Reassess the authority required at each step: permission to prepare that summary does not cover sending it to someone else. See the [German field note on risk tiering](../field-notes/risk_tiering_in_practice_de.md).
 
 ## Full-day extension
 

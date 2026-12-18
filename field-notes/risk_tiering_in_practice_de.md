@@ -101,7 +101,7 @@ Wenn der Plan nach einem Fehler einen anderen Dienst, eine breitere Dateioperati
 
 Ein Label ohne Begründung ist schwer kalibrierbar. Die nützliche Form lautet beispielsweise:
 
-> Red, weil der Schritt öffentlich veröffentlicht, einen externen Zustand verändert und nur durch Backup sowie verifizierten Rückdownload sicher abgeschlossen werden kann.
+> Red, weil der Schritt Inhalte veröffentlicht, einen externen Zustand verändert und nur durch Backup sowie verifizierten Rückdownload sicher abgeschlossen werden kann.
 
 ### Proof of Done
 
@@ -138,13 +138,9 @@ Ich behandle Risk Tiering als Steuerung der Kontrolltiefe:
 
 Die Farbnamen sind austauschbar. Entscheidend ist, dass jede Stufe konkrete technische Kontrollen und einen passenden Proof of Done besitzt.
 
-## Der wichtigste Erfolg
+## Wo ich heute noch einmal entscheide
 
-Risk Tiering hat meine Agenten nicht „sicher“ gemacht. Das wäre eine zu große Behauptung.
-
-Es hat etwas Praktischeres geschafft. Es hat die Stellen sichtbar gemacht, an denen ein flüssiger Arbeitsablauf seine Bedeutung ändert. Aus Lesen wird Schreiben. Aus Entwurf wird Veröffentlichung. Aus Empfehlung wird Systemzustand. Aus plausibler Antwort wird eine Aktion, für die jemand Verantwortung übernehmen muss.
-
-Genau dort gehört die Grenze hin.
+Ich kann einen Entwurf lesen, korrigieren und wieder schließen. Sobald ein Werkzeug ihn veröffentlicht, können andere ihn lesen. Die Freigabe brauche ich an diesem Übergang, auch wenn der Agent seit dem ersten Entwurf am selben Auftrag arbeitet.
 
 ## Quellen und Evidenz
 

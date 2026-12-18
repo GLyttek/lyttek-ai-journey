@@ -80,9 +80,9 @@ The project did not implement all of these controls from the beginning. The corr
 
 The interaction changed from issuing isolated code requests to discussing trade-offs, reviewing failures, and iterating with more context. “Pair programmer” is a useful interface metaphor for that experience.
 
-It does not mean the model never forgets, learns from every exchange, or shares responsibility for the result. Context windows end. Provider behavior changes. Generated explanations can be wrong. Persistent learning only exists when a surrounding system deliberately records, retrieves, evaluates, or trains on prior material.
+I could save a decision, retrieve it later and put it back in the model’s context. Saving the note didn’t guarantee I’d retrieve the right one. Supplying it to the next call didn’t change the model’s weights.
 
-The partnership is therefore procedural rather than reciprocal in the human sense: I provide context and judgment; the model proposes and transforms; tools execute within their permissions; evidence decides whether the result survives.
+I provided the context and decided what to keep. The model proposed changes. Which of them a tool could carry out depended on its permissions.
 
 ## What changed after this reflection
 
@@ -93,10 +93,6 @@ Several February conclusions were later reversed or narrowed:
 - local inference remained important but did not become the proven default for recurring reasoning work;
 - Aletheia moved from a standalone application into a persona and co-pilot role inside Hermes;
 - broad model-driven research jobs were replaced where deterministic collection was more reliable.
-
-The work did not progress by selecting the right architecture once. It progressed by making assumptions visible enough to replace.
-
-That is the lesson I still trust.
 
 ---
 

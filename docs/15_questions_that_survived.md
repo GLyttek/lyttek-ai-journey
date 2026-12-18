@@ -57,7 +57,7 @@ scoped tool, script, or model
 optional bounded action
 ```
 
-At this snapshot I use Hermes as the active harness for conversations, tools, skills, scheduled work, memory, and receipts. Aletheia is the named co-pilot role inside it. AI-Land is the private working and evidence layer. Local inference remains available for testing and data-sensitive work, but external frontier models still perform much of the reasoning work. Pantheon bounded cognition and Pantheon Agent Room are separate experiments; neither is an autonomous production platform. [Current State](../CURRENT_STATE.md) documents this self-report and its known gaps; it does not independently observe the private runtime.
+At this snapshot I use Hermes as the active harness for conversations, tools, skills, scheduled work, memory, and receipts. Aletheia is the named co-pilot role inside it. I keep my working files and evidence in a private local workspace. Local inference remains available for testing and data-sensitive work, but external frontier models still perform much of the reasoning work. Pantheon bounded cognition and Pantheon Agent Room are separate experiments; neither is an autonomous production platform. [Current State](../CURRENT_STATE.md) documents this self-report and its known gaps; it does not independently observe the private runtime.
 
 Several gaps remain open: complete data-loss prevention before every external call, robust prompt-injection defenses, a system-wide capability inventory, reproducible evaluation of the local stack, and an exercised incident-response chain for the whole environment. These are work items, not hidden features.
 

@@ -2,7 +2,7 @@
 
 *12 December 2026 · Mnemosyne 0.3. A paired test of a written research procedure on one local model.*
 
-The plant reported 40 defective parts out of 2,000 in the first half of the year and 54 out of 3,600 in the second. Had the defect rate gone down?
+In one of my synthetic cases, the plant reported 40 defective parts out of 2,000 in the first half of the year and 54 out of 3,600 in the second. Had the defect rate gone down?
 
 One answer in my test gave both percentages correctly, 2% and 1.5%. It cited the two plant reports and explained in German that the rate had gone down. The field my software would read first said `WIDERLEGT` (contradicted).
 

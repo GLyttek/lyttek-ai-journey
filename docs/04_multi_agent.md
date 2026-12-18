@@ -107,12 +107,10 @@ I also considered auto-approving “high-confidence” items. I no longer treat 
 
 ## What survived
 
-The hierarchy itself was not the breakthrough. The queue was.
+What I liked about the queue was that I could stop between collecting the material and deciding what to do with it. If a worker failed, I could inspect what the previous one had left behind before I ran anything again.
 
-A queue created a pause between stages. It gave each worker a bounded input and output. It made partial failure inspectable. It allowed a human to intervene without pretending to supervise every token.
-
-That remains the useful pattern: fewer invisible conversations between agents, more explicit artifacts between bounded steps.
+In a [later handoff test](what-survives-the-handoff.md), I found out what archiving a completed check could cost the next writer.
 
 ---
 
-*Next: [05 - Lessons Learned](05_lessons_learned.md)*
+*Next: [05 — Lessons Revisited](05_lessons_learned.md)*
