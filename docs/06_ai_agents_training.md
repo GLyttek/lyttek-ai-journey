@@ -66,7 +66,7 @@ Language models are most useful where interpretation is required. Deterministic 
 
 “Delete old files” is not an executable requirement. The agent still needs to know which directory, what “old” means, whether symlinks count, what must be retained, and whether a backup is required.
 
-For consequential work, I now prefer a small intent artifact:
+I’d stop here and ask whether archiving would meet the request. That changes the action. Here’s the alternative I’d put up for review before touching a file:
 
 ```yaml
 action: archive
@@ -79,7 +79,7 @@ preview_required: true
 approval_required: true
 ```
 
-The artifact does not eliminate ambiguity, but it makes assumptions reviewable before a tool acts.
+The preview should list the files that would move and where they would go. Approval to archive those files would still leave deletion off limits.
 
 ## Validation is a design, not a final model call
 
@@ -95,7 +95,7 @@ A better progression is based on consequence and evidence:
 | Evaluate | Measure task errors, missed detections, false alarms, and recovery behavior |
 | Expand selectively | Increase authority only for cases whose failure cost and controls are understood |
 
-Some workflows should remain human decisions even if the model becomes more accurate. The goal is not maximum autonomy. It is appropriate autonomy.
+For the file request above, I’d let the agent prepare the preview and leave the decision to move the files to the person responsible for them.
 
 ## A practical risk boundary
 
@@ -132,11 +132,14 @@ Four legal frameworks may matter, depending on the organization, role, sector, d
 | NIS2 | Is the organization within national implementing law, and what security duties apply? | EU transposition deadline was 17 October 2024; national implementation must be checked. |
 | DORA | Is the organization or ICT relationship within the financial-sector regime? | Applies from 17 January 2025. |
 
+**18 December 2026.** I’ve kept the table as it stood in July. The [European Commission](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai) now records 2 August 2026 as the general application date of the AI Act, with exceptions. For a particular deployment I’d check the provisions that apply to that use and the operator’s role.
+
 Primary references:
 
 - [European Commission — AI Act overview and application timeline](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai)
 - [EUR-Lex — NIS2 Directive (EU) 2022/2555](https://eur-lex.europa.eu/eli/dir/2022/2555/oj/eng)
 - [EUR-Lex — DORA Regulation (EU) 2022/2554](https://eur-lex.europa.eu/eli/reg/2022/2554/oj/eng)
+- [EUR-Lex — General Data Protection Regulation (EU) 2016/679, Articles 5 and 6](https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng)
 
 A generic label such as “internal agent” or “business automation” does not establish compliance. Where classification or obligations matter, obtain qualified legal or compliance review.
 
@@ -161,4 +164,4 @@ The evidence from the pilot should decide the next step. A calendar should not.
 
 ---
 
-*Based on internal training material from February 2026; corrected in July 2026.*
+*Training material from February 2026, revised in July. Example clarified and timeline annotated on 18 December 2026.*

@@ -4,7 +4,7 @@
 
 > **Status:** Verified local case-study snapshot. The failure counts and smoke-test results come from my private Hermes workspace on July 5, 2026. The scripts and operational data are not published in this repository, so these observations should not be treated as an independently reproducible benchmark.
 
-## What I wanted the jobs to do
+## Nine research jobs
 
 I had recurring research jobs for nine areas: AI security, cyber threat intelligence, OSINT methods, agent security, local models, RAG, SOC and incident response, health research, and psychology.
 
@@ -69,7 +69,7 @@ The runtime no longer performs:
 
 That removed Gemini and local-model quota dependence from the collection stage. It also removed side effects that did not belong inside source discovery.
 
-## What the smoke test showed
+## Running the wrappers by hand
 
 I ran all nine wrappers manually after the change.
 
@@ -89,7 +89,7 @@ The Python syntax check passed before the smoke runs. The existing schedules and
 
 A later scheduler snapshot showed successful collector runs. One job still recorded a separate delivery-adapter error. That distinction is useful: source collection, report creation, scheduler state, and message delivery are different operational stages. A single `success` label for the whole chain can hide where the real failure occurred.
 
-## What became better
+## A collection I could inspect
 
 The collection stage now has a visible contract:
 
@@ -105,7 +105,7 @@ A rerun does not depend on a model deciding how much research is enough. I can i
 
 The cost of the run is also easier to understand. There is no hidden expansion through delegated agents or repeated model calls. Network access remains a dependency, and upstream APIs can still fail, but those failures are captured at the query level.
 
-## What became worse or disappeared
+## What I gave up
 
 The scripts do less.
 
@@ -139,7 +139,7 @@ This is a working rule, not a universal architecture pattern. Some research ques
 
 ## A correction to an earlier lesson
 
-[Chapter 05](05_lessons_learned.md) argued that if I was writing `if`/`else` chains to interpret meaning, I should use an LLM. I still agree with the narrow version of that lesson. Semantic classification is often a poor fit for hand-written rules.
+An earlier version of [Chapter 05](05_lessons_learned.md) argued that if I was writing `if`/`else` chains to interpret meaning, I should use an LLM. I still agree with the narrow version of that lesson. Semantic classification is often a poor fit for hand-written rules.
 
 The research cron failure exposed a different category of work. Fetching known feeds, applying explicit limits, preserving metadata, and reporting exceptions are control-flow problems. Moving them into an LLM prompt made the execution harder to inspect without improving the collection itself.
 
@@ -150,13 +150,9 @@ The updated lesson is more precise:
 - keep side effects behind their own approval boundary;
 - test the full scheduled and delivery path, not only the core function.
 
-## What I take from this
+## Where the collector stops
 
-I had treated agency as a capability upgrade. In this case it became an unpriced reliability dependency.
-
-The useful repair was smaller than the original design. It gave up automated full reports and task creation to make the first stage observable. That trade was worth it because I can now see what was searched, what was returned, which query failed, and where human or model review still begins.
-
-The next improvement should preserve that boundary. A synthesis step may be added on top of the saved source set, with its own failure state and evidence rules. The collector should remain boring.
+I gave up automatic full reports and task creation. In return I could see which queries ran, which failed and what each one returned. If I add a synthesis step, I want to be able to discard a bad report without losing the source set.
 
 > **December 2026 follow-up:** I later tested [what happens when a source changes](18_when_the_source_changes.md). A collection job can fetch a perfectly current document about the wrong depot. The test shows why I also need the record that connects it to the question.
 

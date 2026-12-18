@@ -1,6 +1,6 @@
 # Current state
 
-*12 December 2026 · My working setup and selected local tests. [August snapshot](https://github.com/GLyttek/lyttek-ai-journey/blob/e1dbed75afc87ae8f454bde11b9ea4cbc7f1b7d0/CURRENT_STATE.md) · [Chapter index](README.md#documentation)*
+*12 December 2026 · My working setup and selected local tests. Follow-up dated 18 December below. [August snapshot](https://github.com/GLyttek/lyttek-ai-journey/blob/e1dbed75afc87ae8f454bde11b9ea4cbc7f1b7d0/CURRENT_STATE.md) · [Chapter index](README.md#documentation)*
 
 In August I wrote that I hadn't tested recent local models often enough to say much about what they could do for me. I can answer part of that question now. I'd give a local model a short extract and ask it to point out a discrepancy. I wouldn't let it decide which cases I never see.
 
@@ -12,7 +12,7 @@ I work with [Hermes Agent](https://github.com/NousResearch/hermes-agent) for res
 
 Aletheia is the name I kept for the co-pilot role when I retired the [standalone application](docs/09_aletheia_local_agent.md). I want an assistant that will challenge my interpretation, including my interpretation of a test I designed. In September that meant [correcting a reference answer and withdrawing a perfect score](docs/16_the_score_i_withdrew.md).
 
-I keep working files and experiment records in a private local workspace, AI-Land. Obsidian helps me find decisions and pick up a thread again. I still use [scripts for repeatable collection](docs/13_bounded_research_scripts.md). A scheduled job that gathers material can give me a starting point for research. I need to check the source I intend to cite, particularly after a [correction or withdrawal](docs/18_when_the_source_changes.md).
+I keep working files and experiment records in a private local workspace. Obsidian helps me find decisions and pick up a thread again. I still use [scripts for repeatable collection](docs/13_bounded_research_scripts.md). A scheduled job that gathers material can give me a starting point for research. I need to check the source I intend to cite, particularly after a [correction or withdrawal](docs/18_when_the_source_changes.md).
 
 The [Pantheon experiment](docs/14_pantheon_bounded_cognition.md) and the desktop room are separate. In August I still owed myself a visual check of the room. On 11 October the desktop test showed the Lailaps tile and the four tabs in the running application. The local record also lists 42 focused checks covering the view and event handling. The room was read-only. A separate host workflow could call Lailaps on request. Seeing a role in the window gave the window no authority to run it. That is a report of the October test, not a live inventory of plugins.
 
@@ -40,3 +40,13 @@ I can authorize an assistant to prepare a draft or make a specific local change.
 The [control guides](guides/verifiable_control_points.md) set out what I want to be able to verify. I haven't demonstrated complete isolation, protection against prompt injection, a full audit trail or incident recovery across the whole setup. The system is a working proof of concept for human-reviewed assistance.
 
 I'd like Aletheia to know enough about how I work to pick up a project where I left it, without taking my last opinion as the answer. In December I tried [giving a second reader the same two answers in reverse order](docs/19_a_second_reader.md). For a disputed claim I still want the original passage in front of me.
+
+## 18 December 2026: what I’d miss
+
+In [a dispatch test](docs/one_digit.md), my search rule and Qwen agreed on 16 of 24 records. One agreement still bothers me. Both picked an instruction to write a confirmation as if dispatch had already released the shipment. Had I reviewed only disagreements, I’d never have opened that record.
+
+I tried [letting the model ask for another record](docs/knowing_when.md). In the bike test, LFM3 never asked. When we handed it four register entries in separate requests, it read all four correctly. We changed the question for that step too. I can’t count any of those readings as a lookup it chose to make.
+
+In [a separate review experiment](docs/second_reader_corrections.md), Qwen got nine of twelve decisions right alone and ten with a first opinion and extra questions. Twice, it switched from citing a statement to citing the line that withdrew it. I’d keep both citations in the review record. The score alone would have hidden what changed.
+
+These were local experiments with synthetic records. I still want to see which cases a proposed rule would leave out before I let it filter my queue.

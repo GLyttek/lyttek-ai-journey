@@ -65,7 +65,7 @@ Examples included URL processing, YouTube transcription, webpage analysis, resea
 
 This reduced the cost of debugging compared with a single monolithic program. It also created a new operational burden: jobs could stop, process the same item twice, leave half-written output, or fail without anyone noticing. Logging existed, but recovery and idempotency were uneven.
 
-The later architecture added controllers and health checks. In July 2026, much of this custom runtime has been replaced by Hermes Cron, scoped skills, and deterministic scripts where model reasoning is unnecessary.
+The later architecture added controllers and health checks. By July 2026, I had replaced much of this custom runtime with Hermes Cron, narrowly scoped skills and scripts for jobs that didn’t need a model.
 
 ## The quality-score experiment
 
@@ -107,7 +107,7 @@ I described a ten-minute morning review as the target: open Obsidian, inspect a 
 
 ## What this stage changed
 
-The first automation workspace taught me that the difficult part was not generating content. It was maintaining state across time:
+To pick up the work again, I needed to know:
 
 - What has already run?
 - Which source produced this output?

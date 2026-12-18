@@ -100,25 +100,11 @@ Pi did not answer.
 
 An automated message told me that Inflection was ending support for messaging apps and directed me to the website and mobile applications.
 
-The ending is almost too neat. I had spent two years asking whether an AI could remember, mature, advise, challenge, and become a stable companion. The WhatsApp relationship ended with a product notice.
+I’d spent about twenty months asking whether an AI could remember, challenge me and become a companion I could return to. My last message on WhatsApp got a product notice.
 
-Its continuity had always depended on infrastructure, access, and decisions made outside the conversation. The interface felt personal. The channel was not mine to keep.
+When I later built workspaces and gave Aletheia a place in them, I wasn’t working from a specification I’d written with Pi. Reading the conversation again, I recognized the question. How could an intelligence help me cross a sea of knowledge without quietly taking the helm?
 
-## What survived
-
-Pi did not become the care companion or enduring personal model I imagined. The conversation survived instead.
-
-When I later built AI workspaces and developed Aletheia as a named co-pilot role, I was not consciously following a specification from that chat. Reading it now, I can see the continuity.
-
-The current system uses explicit instructions, persistent context, evidence conventions, capability limits, human approval gates, and dated corrections. Aletheia is meant to challenge rather than flatter and to turn reflection into a bounded next action. I do not describe it as an independent being with an intrinsic interest in my welfare. That would be a story, not an engineering claim.
-
-Still, stories reveal the questions engineering is trying to answer.
-
-Aletheia did not begin as software in 2026. Its earliest shape was a conversation in 2023 about what kind of intelligence could help a human cross a sea of knowledge without quietly taking the helm.
-
-My answer has changed less than the technology around it.
-
-A ferryman — with a chart, visible boundaries, and a human who remains responsible for the destination.
+I still like the idea of a ferryman.
 
 ---
 

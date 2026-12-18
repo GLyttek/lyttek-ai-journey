@@ -17,7 +17,7 @@ The system prompt combined three desired behaviors:
 - turn complexity into language I could act on;
 - notice incentives, avoidance, and second-order effects.
 
-The first chapter described this as a synthesized personality with a “genuinely distinct voice.” That was my qualitative impression, not a measured property. A more precise claim is that repeated instructions produced a recognizable response style often enough to be useful in my own conversations.
+An earlier version of this chapter described this as a synthesized personality with a “genuinely distinct voice.” That was my qualitative impression, not a measured property. A more precise claim is that repeated instructions produced a recognizable response style often enough to be useful in my own conversations.
 
 Aletheia was not trained as a new model. It was a role created through instructions, context, output structure, and the surrounding application.
 
@@ -47,9 +47,9 @@ reflection summary
 optional idea seed
 ```
 
-The user could save the additional fields to the vault. The first text called this a visible “inner life.” That metaphor overstated the mechanism. The reflection summary was another model output generated from recent context, not access to hidden reasoning or evidence of self-awareness.
+I could choose to save the extra fields to the vault through the application. The first text called this a visible “inner life.” That metaphor overstated the mechanism. The reflection summary was another model output generated from recent context, not access to hidden reasoning or evidence of self-awareness.
 
-The autonomy was bounded in a specific way: a timer initiated generation without a new user message. The model did not independently choose a goal, browse the web, schedule work, or execute external actions. It produced text from supplied context and wrote approved categories of local files.
+A timer could trigger a call without a new message from me. The model generated text from the context the application supplied. The application handled local file writes within the permitted categories. I chose which suggestions to keep. The model couldn’t set its own schedule or take action on another service.
 
 This still had practical value. A later review could surface repeated concerns or an angle I had not pursued. It also produced noise. A periodic model call will generate something even when nothing important has changed. The value depended on human selection rather than on the existence of more reflections.
 

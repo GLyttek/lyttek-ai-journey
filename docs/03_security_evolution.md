@@ -16,7 +16,7 @@ The central problem was simple: I had treated content as input without treating 
 
 ## GOTCHA was a checklist, not a standard
 
-I used `GOTCHA` as an internal mnemonic:
+I called my checklist `GOTCHA`. The list I recorded has only five entries. I can account for G, O, T, C and A, but I can’t reconstruct what the H stood for:
 
 - **Goals:** define what a worker may and may not do;
 - **Orchestration:** control how tasks and results move between components;
@@ -67,7 +67,7 @@ The right historical claim is therefore narrow: I added cost visibility and a pr
 
 ## Retiring the security score
 
-The first chapter assigned the system scores such as `5.2/10` before and `7.2/10` after the changes. Those numbers were directional self-assessment, not measurements. They compressed unlike questions—network exposure, authorization, logging, prompt handling—into a precision the evidence did not support.
+An earlier version of this chapter assigned the system scores such as `5.2/10` before and `7.2/10` after the changes. Those numbers were directional self-assessment, not measurements. They compressed unlike questions—network exposure, authorization, logging, prompt handling—into a precision the evidence did not support.
 
 I no longer use the aggregate score as evidence. The more useful record is the control inventory:
 

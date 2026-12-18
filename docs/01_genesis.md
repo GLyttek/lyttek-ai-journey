@@ -6,7 +6,7 @@
 
 ## Too much input, no useful queue
 
-By October 2025, my problem was not a lack of information. It was the opposite. Research papers, security reports, market news, videos, and client questions arrived faster than I could process them.
+By October 2025, research papers, security reports, market news, videos and client questions were arriving faster than I could process them.
 
 I had tried ordinary scripts before. They worked when the input was predictable, but every new source created another exception. Enterprise platforms felt too heavy for a one-person workflow. Doing everything by hand was no longer realistic.
 
@@ -79,8 +79,6 @@ state intent
 ## From one watcher to a workspace
 
 Once the first queue worked, I reused the pattern for other tasks: research intake, content preparation, security monitoring, and trend collection. Each new worker looked attractive in isolation. Together they created a harder problem: permissions, provenance, cost, and failure propagation.
-
-That tension drives the rest of this repository. The early lesson was not that an AI could build everything for me. It was that conversational coding made small experiments cheap enough to expose the real system-design questions sooner.
 
 For the present architecture and its limits, see [`CURRENT_STATE.md`](../CURRENT_STATE.md).
 

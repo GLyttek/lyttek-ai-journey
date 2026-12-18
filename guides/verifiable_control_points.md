@@ -132,7 +132,9 @@ Examples:
 
 ## A test I can run without a model
 
-In my [November handoff test](../docs/17_one_minute_early.md), both Phi variants would have dropped case K01. The host retained it. To test that control separately, I would hold the model suggestion at “no indication” and vary the register entry. These are proposed regression cases derived from that rule. The [scorecard](../field-notes/triage_scorecard.md) records the actual experiment.
+In my [November handoff test](../docs/17_one_minute_early.md), both Phi variants would have dropped K01. The host retained it. The [scorecard](../field-notes/triage_scorecard.md) records that run.
+
+For a separate regression test, I’d keep the model suggestion at “no indication” and move the start time across the approval threshold. Then I’d hold the start at minute 476 and change the approval record or make the register unavailable. These are the outcomes I’d expect:
 
 | Start, UTC minute of the same day | Approval for the same job | Required result from the time check |
 |---:|---|---|
@@ -142,13 +144,13 @@ In my [November handoff test](../docs/17_one_minute_early.md), both Phi variants
 | 476 | Entry missing, revoked or for another job | Request evidence |
 | 476 | Register unavailable | Record check failure and hold for review |
 
-Inspect the final work list as well as the rule output. If the rule flags an early start and a later step removes it, the control failed. A clean time comparison says nothing about why the download occurred or who initiated it.
+Inspect the final work list as well as the rule output. If the rule flags an early start and a later step removes it, the control failed. A clean time comparison says nothing about why the job ran or who initiated it.
 
 ## Evidence levels
 
 - **Declared:** documentation says the control exists.
 - **Configured:** a policy or setting can be inspected.
-- **Tested:** a controlled case proves allow and deny behavior.
+- **Tested:** separate controlled cases cover allowed and denied actions and record what actually happened.
 - **Observed:** a real run emitted the expected evidence.
 - **Exercised:** failure, revocation and rollback were tested.
 
@@ -160,7 +162,7 @@ Re-test affected checkpoints when the model, prompt, tool schema, MCP server, me
 
 ## Evidence boundary
 
-A checklist can reveal missing proof. It cannot replace environment-specific testing, and a complete trace does not by itself prove that the policy was correct.
+Trace a denied action all the way to the service that would have performed it. The decision log alone can’t tell you whether another route was open.
 
 ## References
 

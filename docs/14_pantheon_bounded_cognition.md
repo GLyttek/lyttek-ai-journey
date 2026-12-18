@@ -9,7 +9,7 @@ I returned to David Shapiro's ACE diagram while reviewing Pantheon. Shapiro's pu
 
 In my earlier [ACE experiment](07_ace_framework_exploration.md), I translated that separation into Python classes and a message bus. Much of the reasoning was simulated, and the prototype showed that moving text between named layers did not enforce the authority shown in the diagram.
 
-That lesson later shaped Pantheon.
+That distinction came back when I tested an extension to Pantheon. I rejected it over one question.
 
 ## The sources I compared
 
@@ -60,6 +60,8 @@ The strongest public implementation is the [`ACE_PRIME/HelloAF` demonstrator](ht
 ## Where Pantheon took a different path
 
 The Pantheon bounded-cognition experiment is a set of named specialist roles, contracts, local evidence stores and host-side validation paths. Its design keeps consequential authority outside the model hierarchy.
+
+I tested a frozen version of the Melete frame audit once on a sealed set of public synthetic cases. It stayed within the question budget and its authority. One question introduced a success criterion the task hadn’t supplied. That failed my acceptance test. I rejected the candidate instead of integrating it.
 
 ```mermaid
 flowchart TB
@@ -131,13 +133,7 @@ Pantheon separates four questions:
 3. Was it used on a real task?
 4. Was it useful in that task?
 
-Only explicit feedback or observed use can support the fourth claim. A passing schema, a polished answer or model confidence cannot award human utility.
-
-### Failed experiments stay visible
-
-A separate Melete frame-audit candidate was frozen and tested once against a sealed public synthetic holdout. It respected the question budget and authority boundary, but failed the semantic acceptance criteria. One question introduced an unsupported success criterion. I rejected the candidate instead of integrating it.
-
-I kept the failed result and did not integrate the extension. That records a functioning rejection process; it says nothing about the frame audit's practical value.
+A passing test doesn’t tell me whether the result helped anyone. For that fourth question I need feedback or evidence of actual use.
 
 ### Memory and external processing have explicit limits
 

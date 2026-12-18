@@ -19,7 +19,7 @@ Splitting a large request into smaller steps made prompts easier to inspect and 
 
 The original chapter claimed that each step “validates before proceeding.” The code did not do that. It passed text from one model call into the next. Actual validation would require a schema, source comparison, deterministic checks, a separate evaluator with known limits, or human review.
 
-The pattern survived, but with a new rule: a chain is decomposition, not evidence.
+If I wanted to know whether a qualification had survived the summary, I had to go back to the source. Reading the next answer in the chain wouldn’t bring the missing sentence back.
 
 ## Local RAG was a retrieval experiment, not persistent memory
 
@@ -60,7 +60,7 @@ The old pseudocode made the model's reasoning look like the main engineering cha
 - What requires human approval?
 - What happens when output cannot be parsed?
 
-A tool loop without these boundaries is not a capable agent architecture. It is an unbounded retry mechanism with side effects.
+In the coffee-shop example I’d ask what happens if a tool accepts the order and the reply never arrives. A retry limit alone won’t keep a second order out of the system.
 
 ## Model routing remained task-specific
 

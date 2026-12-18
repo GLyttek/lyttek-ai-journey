@@ -34,7 +34,7 @@ The retained February 2026 directory contains:
 └── output/chapters/
 ```
 
-There are nineteen retained chapter files, including revisions, covering twelve distinct chapter numbers. The latest file for each number contains roughly 34,600 words in total. That proves substantial machine-assisted output existed. It does not prove that the result was publication-ready or that every chapter passed human literary review.
+I kept nineteen chapter files, including revisions. Together, the latest versions of the twelve chapters contain roughly 34,600 words. I can count the words. The file history doesn’t tell me whether every chapter received a literary review.
 
 The generation script could read the queue, build prompts from chapter and character data, call a configured model, run checks, save a Markdown chapter, and append a human review checklist. “Automated book generation” was therefore technically real in a narrow sense. Authorship and quality remained unresolved human work.
 
@@ -95,11 +95,9 @@ Novaterra made four patterns tangible:
 
 The analogy to business automation has limits. A fictional inconsistency and an incorrect security action do not have the same consequences. Creative freedom is useful in one context and dangerous in the other.
 
-## The honest result
+## What the archive can tell me
 
-Novaterra did not prove that an automated pipeline could produce a “genuinely good” book. It proved something smaller and more useful: I could turn a world model, a chapter plan, several model backends, and a set of explicit checks into a reproducible drafting workflow.
-
-The archive contains a long machine-assisted manuscript and the machinery that produced it. Whether that manuscript becomes literature depends on selection, rewriting, voice, and judgment beyond the engine.
+The archive contains both the manuscript and the machinery that produced it. I can trace a chapter back to the world model, the plan and the checks. Whether a scene belongs in the book, or whether the voice sounds right, is still a decision for a reader.
 
 ---
 

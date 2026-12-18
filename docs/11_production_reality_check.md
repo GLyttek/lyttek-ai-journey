@@ -1,45 +1,26 @@
-# 11. Production Reality Check: When "Works on Paper" Doesn't Work in Practice
+# 11 — Production Reality Check: What failed when I ran the full pipeline
 
-*February 2026 — Infrastructure hardening, PDCA methodology, and the art of saying no*
+*February 2026 · Local pipeline test. I corrected the schema explanation and revisited the scores on 18 December 2026.*
 
 > **Status:** Local case-study snapshot. Metrics and worker states are observations from the documented system at that time, not current service guarantees.
 
 ---
 
-## The Uncomfortable Truth
+## The scores looked plausible
 
-Phase 10 ended in late December 2025 with a system that looked impressive on paper: 8 worker definitions, a content validation pipeline, a CEO approval queue, a vector database with 195,000 chunks. The README said "Production Ready." The architecture diagrams were clean.
+At the end of December 2025 the README said “Production Ready.” We had eight worker definitions, a queue for my approval and a vector store with roughly 195,000 chunks. When we fed real URLs into the queue, the videos came back with scores between 7.0 and 9.0.
 
-Then we actually tried to run it end-to-end.
+The part of the program I thought was assigning those scores hadn’t run.
 
-The content validation pipeline was silently broken — every piece of content was falling back to basic heuristic scoring instead of the LLM-based Team Lead validation we'd built. The vector database returned 500 errors. Workers crashed on startup because they were calling the wrong Python interpreter. API keys weren't being passed to subprocess workers. The OpenRouter model we'd configured no longer existed.
+The other failures were easier to see. The database returned HTTP 500, workers started under the wrong Python interpreter, one worker couldn’t see a key the parent application could read, and a model endpoint returned 404.
 
-None of these showed up in unit tests or architecture reviews. They only surfaced when we pushed real URLs through the system and watched what happened.
+We used Plan–Do–Check–Act (PDCA) to work through the failures. For each change, we identified a cause, made a small correction, followed an input through the affected steps and recorded the result. For the scorer, I needed to know which method ran and where the video ended up.
 
-**The lesson: "production ready" means nothing until you've pushed real data through every path.**
+### Which code assigned the score?
 
-## The PDCA Methodology
+In `youtube_processor_validated.py` we called `team_lead.validate_content_text(content)`. `ContentTeamLead` had no such method. Our exception handler caught the `AttributeError` and switched to a scorer that rewarded word count, headings and bullet points. A long document with plenty of headings could do well without anyone checking its claims.
 
-Instead of patching issues as they appeared, we adopted the PDCA cycle (Plan-Do-Check-Act) as a systematic approach to infrastructure hardening. Each fix followed the same pattern:
-
-1. **Plan**: Identify the root cause, not just the symptom
-2. **Do**: Apply the minimal fix
-3. **Check**: Push real data through and verify the complete chain
-4. **Act**: Document the fix, update monitoring, prevent recurrence
-
-This sounds obvious. In practice, it prevented the most common failure mode of debugging sessions: fixing symptom A, which masks symptom B, which only surfaces three days later when you've forgotten the context.
-
-## Five Fixes That Changed Everything
-
-### Fix 1: The Ghost Validation
-
-**Symptom**: All content scored between 7.0 and 9.0 regardless of quality.
-
-**Root cause**: `youtube_processor_validated.py` called `team_lead.validate_content_text(content)` — a method that didn't exist on `ContentTeamLead`. Python silently caught the `AttributeError`, fell through to the `except` block, and ran the basic heuristic scorer instead.
-
-The basic scorer adds points for word count, section headers, and bullet points. A 5,000-word document with headers and lists always scores ~8.5, regardless of whether the content is insightful analysis or random noise.
-
-**Fix**: Replace the ghost method call with the actual Team Lead API:
+We changed the call to:
 
 ```python
 quality_score = team_lead.validate(
@@ -56,11 +37,11 @@ quality_score = team_lead.validate(
 )
 ```
 
-The real Team Lead validation sends the content to OpenRouter/DeepSeek, which evaluates across five dimensions: accuracy, completeness, actionability, structure, and evidence quality. Scores now range from 7.2 to 9.6, with a meaningful spread that actually reflects content quality.
+This path sent the content to DeepSeek via OpenRouter for assessment of accuracy, completeness, actionability, structure and evidence. The returned scores ranged from 7.2 to 9.6. I had no independent quality scale against which to calibrate them.
 
-**Verification**: Processed a real YouTube video. Team Lead scored it 8.8/10 → routed to COO_REVIEW. A different video scored 9.4/10 → routed to CEO_QUEUE. The routing decisions matched human assessment.
+One video scored 8.8/10 and went to `COO_REVIEW`. Another scored 9.4/10 and went to `CEO_QUEUE`. Both decisions matched the documented rule. I agreed with both, but neither example tested the cutoff at exactly 9.0.
 
-### Fix 2: The Wrong Python
+### Which Python started the worker?
 
 **Symptom**: `ModuleNotFoundError: No module named 'yt_dlp'` when processing YouTube URLs.
 
@@ -76,9 +57,9 @@ cmd = ["python3", str(script), url]
 cmd = [sys.executable, str(script), url]
 ```
 
-**Lesson learned**: Never hardcode interpreter paths in subprocess calls. The parent process already knows which Python it's running under — use that.
+In this setup the parent process was already running in the environment I wanted for the worker.
 
-### Fix 3: The Missing Keys
+### The key the worker couldn’t see
 
 **Symptom**: HybridAI returned empty responses. No errors in logs.
 
@@ -102,29 +83,25 @@ subprocess.Popen(
 )
 ```
 
-The public documentation no longer embeds the private workspace's absolute `.env` path. Production code should use a maintained dotenv/configuration library or a secret manager rather than a handwritten parser.
+Today I’d use a maintained configuration library or a secret manager and check that the worker fails before sending a request if the required setting is missing.
 
-### Fix 4: The Dead Model
+### A 404 from the configured model
 
-**Symptom**: OpenRouter returning 404 for all requests.
+Requests to `mistralai/ministral-8b` returned 404. That was enough to stop this route. The response alone couldn’t tell me why the endpoint was unavailable.
 
-**Root cause**: The configured model `mistralai/ministral-8b` had been removed from OpenRouter's API. No deprecation notice, no redirect — just gone.
+We switched the default to `deepseek/deepseek-chat` and checked it with a direct API call. We also tried `google/gemma-3-27b-it:free` as a backup. I’d check where a fallback would send the data before enabling it.
 
-**Fix**: Updated the default model to `deepseek/deepseek-chat`, verified with a direct API call. Also tested `google/gemma-3-27b-it:free` as a backup option.
+### Which schema expected `topic`?
 
-**Lesson**: Cloud model endpoints are ephemeral. Any system depending on a specific model ID needs a fallback chain and periodic health checks.
+Our `/vector/stats` request failed with `sqlite3.OperationalError: no such column: collections.topic`.
 
-### Fix 5: The Schema Mismatch
+I originally explained this backwards. The [0.4.24 schema](https://raw.githubusercontent.com/chroma-core/chroma/0.4.24/chromadb/migrations/sysdb/00001-collections.sqlite.sql) **created** `collections.topic`. A [later migration included in 1.4.1](https://raw.githubusercontent.com/chroma-core/chroma/1.4.1/chromadb/migrations/sysdb/00005-remove-topic.sqlite.sql) **dropped** it. An older client expecting that column against a migrated database fits the error. I can’t reconstruct the database’s migration history from the exception.
 
-**Symptom**: ChromaDB's `/vector/stats` endpoint returning `sqlite3.OperationalError: no such column: collections.topic`.
+We upgraded the Python package from `0.4.24` to `1.4.1`. After the upgrade, the vector store served all 195,134 chunks again.
 
-**Root cause**: The ChromaDB database had been created with version 1.x, but the installed Python package was 0.4.24. The schema had changed between versions — newer databases include a `collections.topic` column that the old client doesn't know about.
+## Following a URL through the queue
 
-**Fix**: `pip install --upgrade chromadb` (0.4.24 → 1.4.1). After upgrade, the vector store served all 195,134 chunks without issues.
-
-## The Content Pipeline — Now Actually Working
-
-After all five fixes, the content pipeline works end-to-end for the first time:
+This was the route we saw working after the changes:
 
 ```
 URL in CONTENT_QUEUE.md
@@ -138,43 +115,23 @@ URL in CONTENT_QUEUE.md
     ↓ Audit Log: content_routing.jsonl
 ```
 
-The content queue watcher also gained resilience features:
+We also changed how the queue watcher handled three recurring problems:
+
 - **Retry logic**: Persistent failure tracking per URL, max 3 attempts before permanent skip
-- **YouTube Radio stripping**: `&list=RD*` parameters caused yt-dlp to hang; now stripped automatically
+- **YouTube Radio stripping**: `&list=RD*` parameters caused yt-dlp to hang; we stripped them before processing
 - **Playlist skipping**: Standalone playlist URLs are flagged for manual handling instead of crashing the pipeline
-
-## The Art of Saying No
-
-During this phase, we received a detailed analysis proposing three ambitious features:
-
-1. **Adversarial Validator**: A separate LLM that deliberately tries to break outputs
-2. **Self-Learning Error Analysis**: Automatic rule generation from failure patterns
-3. **Autonomous Emergency Switch**: Self-activation when the dashboard goes down
-
-The analysis was well-reasoned. Each proposal had a clear problem statement, implementation sketch, and success criteria. In a different context — say, a team of five with a dedicated ML engineer — all three would be worth exploring.
-
-But we said no to all of them.
-
-The reasoning was practical:
-- **Adversarial Validator**: With ~50 documents processed per week, there isn't enough throughput to justify a second LLM pass on every output. A `rejection_log.jsonl` that captures CEO rejections with reasons provides the same learning signal at zero cost.
-- **Self-Learning Error Analysis**: Requires hundreds of failure examples to train meaningful rules. We have fewer than twenty logged failures total. Build it when there's data.
-- **Autonomous Emergency Switch**: If the dashboard is down, the correct response is to pause and alert, not to give the system more autonomy. Autonomous action without human oversight during a failure is the opposite of what we want.
-
-**The meta-lesson**: Not every good analysis deserves an implementation. The quality of an idea and its timing are independent variables. A CEO folder full of "someday/maybe" ideas is more valuable than a codebase full of premature features.
 
 ## Metrics: Before and After
 
 | Metric | Before Phase 11 | After Phase 11 |
 |--------|-----------------|----------------|
-| Working Workers | 4/8 | 7/8 |
+| Workers listed as running | 4/8 | 7/8 (all seven daemons) |
 | Content Validation | Basic heuristic (always) | LLM-based via OpenRouter |
 | Vector DB | Broken (500 Error) | 195k chunks, serving |
-| OpenRouter | 404 (dead model) | deepseek-chat, functional |
+| OpenRouter | 404 for the configured model | `deepseek-chat` responded |
 | API Keys in Workers | Missing | Made available to workers; later review recommends explicit scoped passing |
 | Content Queue Backlog | 90 URLs (stalled) | 79 URLs (processing) |
 | CEO Documents in Root | 46 files | 12 strategic references |
-
-The most meaningful metric isn't on this list: **confidence in the pipeline**. Before, we didn't know whether a URL added to the content queue would actually get processed. Now we do.
 
 ## Worker Status After Hardening
 
@@ -189,42 +146,18 @@ The most meaningful metric isn't on this list: **confidence in the pipeline**. B
 | action_executor | daemon | running | Executes approved actions |
 | coo_secretary | one-shot | by design | Workspace cleanup (not a daemon) |
 
-The `coo_secretary` being "stopped" is intentional — it's a cleanup script that runs on demand or via cron, not a persistent daemon. Understanding which components *should* be ephemeral is as important as keeping daemons alive.
+I’d have misread that last row if I’d used eight running processes as the target. `coo_secretary` ran on demand or on a schedule and exited after cleanup.
 
-## What We Chose Not to Build
+## What we deferred
 
-Maintaining a clear "not now" list is as important as the roadmap:
+At roughly 50 documents a week I wanted to record why I rejected a document before paying for a second model to challenge every output. A rejection log would tell me about my own decisions. It couldn’t tell me which errors both the first model and I had missed.
 
 | Idea | Why Not Now |
 |------|-------------|
-| Adversarial Validator | Not enough throughput to justify; rejection_log achieves 80% of the value |
-| Failure Simulator | Too few failure examples for meaningful pattern detection |
+| Adversarial validator | Record rejection reasons in `rejection_log.jsonl` first. We hadn’t measured the benefit of a second pass. |
+| Failure simulation and automatic rule generation | We had logged fewer than twenty failures. I wanted more examples before deriving rules. |
 | Emergency Autonomy Mode | System should pause on failure, not escalate autonomy |
 | Needs_Review UI | Backend endpoints exist; UI can wait until the queue grows |
 | Autonomy Score Display | Read-only metric, low urgency |
 
-These aren't rejected — they're deferred with documented reasoning. When conditions change (more throughput, more failure data, more users), the decision can be revisited with fresh context.
-
-## Reflections
-
-### On Debugging Production Systems
-
-The hardest bugs in this phase weren't logic errors — they were integration failures. Each component worked fine in isolation. The content queue watcher correctly identified URLs. The YouTube processor correctly analyzed videos. The Team Lead correctly validated content. But when chained together through subprocess calls across different Python environments with missing API keys and dead model endpoints, the system produced plausible-looking but wrong results.
-
-This is the fundamental challenge of multi-agent systems: the agent-to-agent interfaces are where failures hide.
-
-### On PDCA vs. "Move Fast"
-
-The temptation after finding one bug is to start hunting for the next. PDCA forces you to verify the fix before moving on. This feels slow in the moment but prevents cascading debugging sessions where you're never sure which fix addressed which problem.
-
-### On Documentation as Architecture
-
-Writing the Phase 11 report wasn't an afterthought — it was the final step of the PDCA cycle. Documenting what was broken, why it was broken, and how it was fixed creates institutional memory that prevents the same classes of errors in future phases. The report is architecture documentation, not just a changelog.
-
----
-
-*"Production ready" is not a state — it's a continuous verification process.*
-
----
-
-*Published as part of the [Lyttek AI Journey](https://github.com/GLyttek/lyttek-ai-journey)*
+The database error would have stopped me. The scores might not have. If I repeated that February run, I’d deliberately break the validation call once and look for the fallback in the audit log. Could I tell from the record alone which scorer had handled my video?

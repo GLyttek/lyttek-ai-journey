@@ -83,7 +83,7 @@ It did not establish comparative model quality. I tried a small number of German
 
 ## The corrected conclusion
 
-The 2024 paper was directionally interested in the right constraint: memory and arithmetic efficiency affect where models can run. The retrospective went wrong when I treated that broad direction as a scored prediction and used selected examples as proof of adoption.
+In 2024, I wanted to know which models I could run with less memory. Later I treated that question as if I’d made a prediction I could score. I picked examples that fit and read adoption into them.
 
 The useful public record is more modest. BitNet b1.58 documented one ternary approach. DeepSeek-V3 documented large sparse activation. PrismML published a separate binary model and the software needed to run it. I then observed one successful deployment on my own hardware.
 

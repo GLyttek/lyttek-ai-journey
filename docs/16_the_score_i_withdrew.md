@@ -6,7 +6,7 @@ In September my second attempt at classifying five network captures scored 100%.
 
 ## Five captures, five repetitions
 
-I wanted to know whether I could take a small set of observations from a packet capture and use them to decide who should look at it. I used `tshark` locally. Jev received selected flags and counts, with a case identifier. It never saw the packets. It answered four questions about each case: malicious activity, escalation, risk class and which queue should receive it.
+I wanted to know whether I could take a small set of observations from a packet capture and use them to decide who should look at it. I used `tshark` locally. I asked Jev to classify each capture using only the flags, counts and case ID I supplied. It never saw the packets. It answered four questions about each case: malicious activity, escalation, risk class and which queue should receive it.
 
 In one capture a connection attempt ended with a reset. I had taken a relative sequence number as evidence that someone had injected the reset. On review, that interpretation fell apart. The trace supported a technical anomaly. It didn't establish intent.
 
@@ -17,6 +17,8 @@ After correcting the reference and the extraction logic, I submitted the same fi
 I could have counted 76 of the 100 answers as eligible for automatic use under the individual thresholds. Once I required all four answers to clear their thresholds and make sense together, only 15 of 25 case presentations qualified. That's three of the same five cases on each pass. No live queue received anything.
 
 A repeatable disagreement is quite useful when I'm debugging. It gives me one case to work on. Counting it five times doesn't tell me how common the problem is.
+
+*December follow-up:* In [another test with Jev](../field-notes/jev_de.md) the case names themselves gave away the answers. I wrote that field note in German.
 
 ## What I would have handed to an analyst
 

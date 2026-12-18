@@ -1,19 +1,20 @@
 # Lyttek AI Journey
 
-In one of my tests I moved the start of a file download from 08:16 to 08:14 UTC. I left the approval at 08:15. Both local models still said the download had started after approval, citing the two records that showed it hadn't.
+In a synthetic test, I moved the start of job V10 from 08:16 to 08:14 UTC. I left the approval at 08:15. Both local models still said the job had started after approval. They cited the two records that showed it hadn’t.
 
 I work in IT security. Before I let a tool sort my work list, I want to see what it leaves out. In a second experiment, adding Bonsai to a fixed rule picked up three more reasons to investigate. The resulting list included all 18 cases, even the seven with nothing to report. [One minute early](docs/17_one_minute_early.md) has the synthetic records and a [scorecard you can check](field-notes/triage_scorecard.md).
 
 My earliest surviving record is [a conversation with Pi](docs/prologue_pi_2023.md) in May 2023 about the kind of help I wanted from AI. I liked the idea of a ferryman who could help me cross without choosing the destination. By March 2024 I was publishing small Python experiments. In late 2025, when I started building queues and workers, I had to decide which choices I was prepared to hand over.
 
-**[Current state · 12 December 2026](CURRENT_STATE.md)** · [Chapter index](#documentation) · [Practical guides](#practical-agent-security-guides)
+**[Current state · 12 December snapshot and 18 December follow-up](CURRENT_STATE.md)** · [Chapter index](#documentation) · [December experiments](#december-experiments) · [Practical guides](#practical-agent-security-guides)
 
 ## Where to start
 
 - **Human judgment:** [The Ferryman Before the System](docs/prologue_pi_2023.md) → [Questions That Survived](docs/15_questions_that_survived.md) → [A second reader](docs/19_a_second_reader.md)
 - **Security analysis:** [The score I withdrew](docs/16_the_score_i_withdrew.md) → [One minute early](docs/17_one_minute_early.md) → [Verifiable Control Points](guides/verifiable_control_points.md)
 - **Local models and memory:** [Early LLM Patterns](docs/08_early_llm_patterns.md) → [Running Bonsai on AMD](docs/12_bonsai_1bit_local_deployment.md) → [When the source changes](docs/18_when_the_source_changes.md)
-- **Running an agent:** [First Automation](docs/02_first_automation.md) → [Aletheia](docs/09_aletheia_local_agent.md) → [The research jobs I gave back to scripts](docs/13_bounded_research_scripts.md)
+- **Running an agent:** [First Automation](docs/02_first_automation.md) → [Aletheia](docs/09_aletheia_local_agent.md) → [When Agentic Research Needed Less Agency](docs/13_bounded_research_scripts.md)
+- **What I might miss:** [The record I would never have read](docs/one_digit.md) → [Should “I don’t know” trigger a lookup?](docs/knowing_when.md) → [When the second reader cited the correction](docs/second_reader_corrections.md)
 
 ## What you can check here
 
@@ -50,7 +51,7 @@ The July and August reviews corrected earlier claims. The December chapters add 
 | [08 — Early LLM Patterns Revisited](docs/08_early_llm_patterns.md) | Aug 2024–Feb 2025 | Prompt chains, RAG, tool loops, and routing under review | Historical pattern review |
 | [09 — Aletheia](docs/09_aletheia_local_agent.md) | Feb 2026 / Aug 2026 | Standalone prototype, audit findings, and transition into Hermes | Historical architecture review |
 | [10 — Novaterra Story Engine](docs/10_novaterra_story_engine.md) | Aug 2024 / Feb 2026 / Jul 2026 | A 12-chapter drafting engine, model comparison, and rule-based checks | Historical artifact review |
-| [11 — Production Reality Check](docs/11_production_reality_check.md) | Feb 2026 | Infrastructure hardening and PDCA verification | Verified case-study snapshot |
+| [11 — Production Reality Check](docs/11_production_reality_check.md) | Feb 2026 | A silent fallback, the wrong Python and a schema mismatch | February run; December corrections |
 | [12 — Bonsai 1-bit Local Deployment](docs/12_bonsai_1bit_local_deployment.md) | Apr 2026 / Oct follow-up | AMD ROCm deployment and a later check on units in a summary | Separate local tests |
 | [13 — When Agentic Research Needed Less Agency](docs/13_bounded_research_scripts.md) | Jul 2026 | Replacing brittle model-driven research crons with bounded scripts | Verified local case-study snapshot |
 | [14 — Pantheon Bounded Cognition](docs/14_pantheon_bounded_cognition.md) | Aug 2026 | How the bounded-cognition experiment differs from ACE and what a rejected extension showed | Bounded experiment note; separate from Pantheon Agent Room |
@@ -59,6 +60,20 @@ The July and August reviews corrected earlier claims. The December chapters add 
 | [17 — One minute early](docs/17_one_minute_early.md) | Nov 2026 | Two models cite the right records and get the time order wrong | Synthetic cases and [scorecard](field-notes/triage_scorecard.md) |
 | [18 — When the source changes](docs/18_when_the_source_changes.md) | Nov 2026 | Following a corrected assignment through an index and trained weights | Synthetic CPU experiment, no LLM |
 | [19 — A second reader](docs/19_a_second_reader.md) | Dec 2026 | A research skill, twelve paired decisions and a second model reading in both orders | Local A/B test with verdict table |
+
+## December experiments
+
+| Experiment | Period | Description | Status |
+|---|---|---|---|
+| [The record I would never have read](docs/one_digit.md) | Dec 2026 | A search rule and Qwen agreed on 16 records. One agreement turned a quotation into evidence. | 12 synthetic pairs, CPU and Vulkan |
+| [Should “I don’t know” trigger a lookup?](docs/knowing_when.md) | Dec 2026 | When a model can request another record, does it ask? | Separate shipment and bike tests with synthetic records |
+| [When the second reader cited the correction](docs/second_reader_corrections.md) | Dec 2026 | A second reader improved the score and cited a withdrawal as proof | Twelve synthetic records, paired decisions |
+| [The newline that stopped my Nanbeige test](docs/nanbeige-output-budget.md) | Dec 2026 | Two one-byte edits to a chat template and what they changed in six prompts | Offline replay; no model answers |
+| [Did the retry create a second copy?](docs/choosing_evidence.md) | Dec 2026 | Three sessions of the same model choose evidence for one synthetic export ticket | Receipt matching and a separate Python countercheck |
+| [The missing test had a passing result](docs/the-missing-test.md) | Dec 2026 | A test for document 50 called the function with 49. Which report caught it? | Synthetic Python experiment with runnable example |
+| [The comment that used to say “Thanks!”](docs/triage-cache-key.md) | Dec 2026 | Two caches return one review comment each, but only one returns the current report | Offline Python replay with fixed answers |
+| [What survives a Hermes Kanban handoff?](docs/what-survives-the-handoff.md) | Dec 2026 | What happened to a research finding after I archived the task | Offline test with Hermes v1.0.4 |
+| [Should a jump still count after I release the button?](docs/jump_before_landing.md) | Dec 2026 | Turning playtester feedback into a test for a coding agent | Synthetic input replay in Python, no engine or model |
 
 ## Practical agent-security guides
 
@@ -70,12 +85,22 @@ I use these as design and review notes. A control listed here still needs to be 
 - [API Security by Design](guides/api_security_by_design.md) — make actors, resources, relationships, states and negative authorization cases explicit before generation.
 - [Verifiable Control Points](guides/verifiable_control_points.md) — define where a control runs, what it blocks and which evidence proves its operation.
 
+### Worked examples
+
+- [What seven sign-ins tell us about the ConnectWise incident](guides/connectwise_sign_ins.md) — follow a credential change across identities and check a Graph request against two synthetic sign-ins.
+- [How one approved request turned into two HTTP POSTs](guides/http_redirects.md) — watch HTTPX follow a redirect offline and check what a single-use approval would have to cover.
+- [Can blocking a model request stop a running export?](guides/honeytoken-stop.md) — a Python test of queued and running exports, cancellation and the timing of a worker’s permission check.
+- [The next edit: what a pixel-perfect SVG can lose](guides/the_next_edit.md) — check which objects still change together before letting a tool replace the working file.
+- [Can I tell which five videos were copied?](guides/which_five_videos.md) — how to check a report when the source has changed and two uploads share a title and view count.
+- [What happens when the AI is right?](guides/review_practice.md) — a recovery exercise for reviewers who have to decide when to leave a report alone.
+
 ### Field notes in German
 
 - [Risk Tiering in der Praxis: Was funktioniert hat und was nicht](field-notes/risk_tiering_in_practice_de.md) — local successes, classification failures, approval fatigue and the boundary between recommendation and enforcement.
 - [Nordlicht: Die richtige Quelle stand am falschen Punkt](field-notes/nordlicht_quellen_de.md) — how removing duplicate source lines changed which reference appeared under a study note.
 - [Der Käsekuchen](field-notes/der_kaesekuchen_de.md) — what I would have lost if I’d asked Pi for a summary of our conversation about ISO 27001.
 - [Shards. Aber wo ist dann das Modell?](field-notes/shards_de.md) — what I bring to a new chat when the model gets none of our previous conversation.
+- [Wie wir Jev die Lösung mitgeschickt haben](field-notes/jev_de.md) — how our Jev test gave away the answers in the case names, and what the scores could no longer tell me.
 
 ## Security notice
 
@@ -96,7 +121,7 @@ Do not deploy excerpts unchanged in a sensitive environment.
 - [Redefining Efficiency in AI](whitepapers/Redefining%20Efficiency%20in%20AI%20The%20Impact%20of%201.58-bit%20LLMs%20on%20the%20Future%20of%20Computing.pdf) — canonical 2026 re-export of the 2024 paper text, with an evidence-based [2026 retrospective](whitepapers/1_58_bit_llm_retrospective_2026.md)
 - [`GLyttek/myscripts`](https://github.com/GLyttek/myscripts) — the public starting point: early Python experiments, tools, and prototypes preserved as a historical workshop
 
-External influences referenced in historical chapters include David Shapiro's [ACE Framework](https://github.com/daveshap/ACE_Framework), [OpenAI Agent Swarm / HAAS](https://github.com/daveshap/OpenAI_Agent_Swarm), and [GATO Framework](https://github.com/daveshap/GATO_Framework). `GOTCHA` was an internal security mnemonic, not an industry standard.
+External influences referenced in historical chapters include David Shapiro's [ACE Framework](https://github.com/daveshap/ACE_Framework), [OpenAI Agent Swarm / HAAS](https://github.com/daveshap/OpenAI_Agent_Swarm), and [GATO Framework](https://github.com/daveshap/GATO_Framework). I used `GOTCHA` for an internal checklist. [Chapter 03](docs/03_security_evolution.md) explains the gap in my notes.
 
 ## Repository checks
 

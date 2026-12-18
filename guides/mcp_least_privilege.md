@@ -41,7 +41,7 @@ The official MCP guidance describes progressive least-privilege scope models. Th
 
 ## Authentication is not authorization
 
-A valid token identifies or authenticates a caller. It does not prove that every requested tool, resource or downstream action is allowed.
+If I present a valid [bearer token](https://www.rfc-editor.org/rfc/rfc6750.html), the server can check the authority it conveys. Anyone else who obtains that token can present it too. The token alone doesn’t establish who is making this request. Check the requested tool, resource and downstream action against policy for every call.
 
 - validate tokens for the MCP server as their intended audience;
 - reject token passthrough;
@@ -130,11 +130,11 @@ A local command can still read files, spawn processes and reach the network. Bef
 - [ ] rates, retries, costs and duration bounded
 - [ ] high-impact calls use exact approvals
 - [ ] logs omit secrets but preserve decisions and outcomes
-- [ ] disable, revoke and retirement paths tested
+- [ ] server shutdown, credential revocation and server retirement tested
 
 ## Evidence boundary
 
-This guide narrows the review surface. It is not a claim that OAuth, containers or human confirmation alone secure an MCP deployment. Test the actual client, server, identity provider, network and downstream API.
+Test the client, server, identity provider, network and downstream API together. A server may deny a tool call even while another route to the same resource remains open.
 
 ## References
 
