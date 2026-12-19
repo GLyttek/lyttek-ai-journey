@@ -101,6 +101,7 @@ I use these as design and review notes. A control listed here still needs to be 
 - [Der Käsekuchen](field-notes/der_kaesekuchen_de.md) — what I would have lost if I’d asked Pi for a summary of our conversation about ISO 27001.
 - [Shards. Aber wo ist dann das Modell?](field-notes/shards_de.md) — what I bring to a new chat when the model gets none of our previous conversation.
 - [Wie wir Jev die Lösung mitgeschickt haben](field-notes/jev_de.md) — how our Jev test gave away the answers in the case names, and what the scores could no longer tell me.
+- [Die Sekunde, mit der wir unseren eigenen Test sabotiert haben](field-notes/unser_eigener_test_de.md) — why I had a time limit for a pause confirmation but no idea how long it would take.
 
 ## Security notice
 
