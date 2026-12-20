@@ -74,6 +74,7 @@ The July and August reviews corrected earlier claims. The December chapters add 
 | [The comment that used to say “Thanks!”](docs/triage-cache-key.md) | Dec 2026 | Two caches return one review comment each, but only one returns the current report | Offline Python replay with fixed answers |
 | [What survives a Hermes Kanban handoff?](docs/what-survives-the-handoff.md) | Dec 2026 | What happened to a research finding after I archived the task | Offline test with Hermes v1.0.4 |
 | [Should a jump still count after I release the button?](docs/jump_before_landing.md) | Dec 2026 | Turning playtester feedback into a test for a coding agent | Synthetic input replay in Python, no engine or model |
+| [Did anyone check the authorization?](docs/the-premise-in-the-question.md) | Dec 2026 | Ten paired cases, five ways of drafting an answer and a premise the scorer missed. | Synthetic cases, AI-assisted review |
 
 ## Practical agent-security guides
 
