@@ -43,6 +43,8 @@ I’d run both versions on the same fresh material with the same tools and time 
 
 For each intervention I’d keep the original wording, the correction, who supplied the decisive evidence and how much review time it took. A reviewer who finds the missing minutes for C has changed the evidence available. I’d keep the original `unknown` as a correct answer to the original task and attach the later decision to the updated briefing.
 
-Once I’ve used a failure to improve the instructions, I keep that case as a regression test. For the next comparison I’d hold back minutes from different meetings, including one where the board proposes a window early on and rejects it at the end. I want to know whether the assistant follows the decision when it moves, even if the familiar sentence is still there.
+I’d also ask the next shift to log how many minutes they spend checking each change after handover. For each version I’d add those minutes to the time spent preparing and reviewing the briefing, counting each person’s time once. If nobody recorded the follow-up time, I’d leave the total open.
+
+Once I’ve used a failure to improve the instructions, I keep that case as a regression test. For the next comparison I’d hold back minutes from different meetings, including one where the board proposes a window early on and rejects it at the end. For that meeting I’d ask for the status at adjournment. I’d include `rejected` among the possible answers and cite the final decision in the answer key. An assistant that stops at the first mention would still report `proposed`.
 
 I’d keep the shorter version in the trial if it prevented false approvals. Before giving up the manual check, I’d want to see who now has to reopen the minutes and look for B and C. If that work has simply moved to the next shift, I’ve saved time for the person writing the briefing at someone else’s expense.
