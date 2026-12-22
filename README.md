@@ -65,6 +65,9 @@ The July and August reviews corrected earlier claims. The December chapters add 
 
 | Experiment | Period | Description | Status |
 |---|---|---|---|
+| [Can a GGUF Model Carry Malware?](docs/gguf-malware.md) | Dec 2026 | A campaign rule picked up a warning about the very indicator it was looking for. | Synthetic files; no malware samples |
+| [Detection Is Not Evidence of Execution.](docs/gguf-detection.md) | Dec 2026 | Why I checked the position of two eight-byte fragments inside their tensors. | Three local files and a separate comparison |
+| [Building an AI Model Security Scanner.](docs/gguf-scanner.md) | Dec 2026 | A file can pass the static checks and still be on hold. | 34 synthetic cases, two runs |
 | [The record I would never have read](docs/one_digit.md) | Dec 2026 | A search rule and Qwen agreed on 16 records. One agreement turned a quotation into evidence. | 12 synthetic pairs, CPU and Vulkan |
 | [Should “I don’t know” trigger a lookup?](docs/knowing_when.md) | Dec 2026 | When a model can request another record, does it ask? | Separate shipment and bike tests with synthetic records |
 | [When the second reader cited the correction](docs/second_reader_corrections.md) | Dec 2026 | A second reader improved the score and cited a withdrawal as proof | Twelve synthetic records, paired decisions |
