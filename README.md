@@ -94,6 +94,7 @@ I use these as design and review notes. A control listed here still needs to be 
 - [The next edit: what a pixel-perfect SVG can lose](guides/the_next_edit.md) — check which objects still change together before letting a tool replace the working file.
 - [Can I tell which five videos were copied?](guides/which_five_videos.md) — how to check a report when the source has changed and two uploads share a title and view count.
 - [What happens when the AI is right?](guides/review_practice.md) — a recovery exercise for reviewers who have to decide when to leave a report alone.
+- [Did the agent get better, or did it leave out the difficult cases?](guides/agent_handoffs.md) — compare a briefing with the assigned cases before and after a reviewer intervenes.
 
 ### Field notes in German
 
